@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi niña</title>
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-image: linear-gradient(to bottom, #4a004a, #007bff, #8a2be2);
+            background-size: cover;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #f0f0f0;
+            padding-bottom: 40px; /* Añadido para dar espacio extra al final */
+        }
+
+        h1 {
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        #musicaDeFondo {
+            margin-bottom: 20px;
+            width: 80%;
+            max-width: 500px;
+        }
+
+        #libro {
+            width: 90%;
+            max-width: 800px;
+            min-height: 600px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            padding: 40px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .pagina {
+            display: none;
+            animation: fadeIn 0.7s ease-out;
+            text-align: center;
+            width: 100%;
+        }
+
+        .pagina.activa {
+            display: block;
+        }
+
+        .pagina h2 {
+            color: #333;
+            border-bottom: 2px solid #ccc;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            font-size: 2.2em;
+        }
+
+        .pagina p {
+            font-size: 1.3em;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .pagina img {
+            max-width: 90%;
+            height: auto;
+            border-radius: 8px;
+            margin-top: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .navegacion {
+            margin-top: 35px;
+            display: flex;
+            justify-content: space-between; /* Esto mantiene los botones en los extremos y el contador en el centro */
+            align-items: center; /* Centra verticalmente el contador */
+            width: 90%;
+            max-width: 800px;
+        }
+
+        .navegacion button {
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #fff;
+            background-color: #007bff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            flex-shrink: 0; /* Evita que los botones se encojan */
+        }
+
+        .navegacion button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        .navegacion button:disabled {
+            background-color: #888;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+        
+        /* --- NUEVO ESTILO PARA EL CONTADOR DE PÁGINA --- */
+        #contadorPagina {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+        }
+
+        /* --- NUEVOS ESTILOS PARA EL SALTO DE PÁGINA --- */
+        .ir-a-pagina {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 10px; /* Espacio entre el input y el botón */
+        }
+
+        .ir-a-pagina input {
+            width: 80px;
+            padding: 10px;
+            font-size: 16px;
+            text-align: center;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .ir-a-pagina button {
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #fff;
+            background-color: #28a745; /* Un color verde para "Ir" */
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .ir-a-pagina button:hover {
+            background-color: #218838;
+        }
+
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>Mi niña</h1>
+
+    <audio id="musicaDeFondo" src="Smithereens.mp3" controls loop></audio>
+
+
+    <div id="libro">
+
+        <div class="pagina">
+            <h2>5 meses </h2>
+            <p>Mira 5 meses cariño de estar juntitos :3, aunque la verdad algunos dias no se siente mucho la vibra, quiero que sepas que te amo muchiito mi niña, mucho mucho hasta no poder con todo mi corazon.</p>
+            <p>Si algun dia tuviera la opción de volver a conocer a una persona, tu serias tu la primera persona que piense porque siempre estas en mi mente todo el dia aunque no estes hablando conmigo. </p>
+            <img src="https://img.freepik.com/vector-gratis/linda-pareja-medusas-globos-forma-corazon-texto-te-amo_1150-40140.jpg" alt="Imagen del Capítulo 1">
+        </div>
+
+        <div class="pagina">
+            <h2>Porque el regalo de esta forma?</h2>
+            <p>Se que es algo nuevo, me gusta regalarte cosas asi que salga de mi manito y mi creatividad, pero hoy no poder salir porque tengo que hacer varias cosas, pero vi que un regalo era tambien esto, recuerdo haber visto en tik tok donde hacian esto y me recorde y dije como empiezo esto asi que loshiento si me sale mal pero yo intentar😢.</p>
+            <img src="https://64.media.tumblr.com/c5f908c4f0f45239926ac70ec8d4d06a/tumblr_pluhggAChH1ubibv4o4_400.gif" alt="Imagen del Capítulo 2">
+	        <p>Se que me dijistes que te daba miedo mi ned asi realista pero esque me gusto el gif, me representa ese gif titi.</p>
+        </div>
+
+        <div class="pagina">
+            <h2>30 cosas que me gustan de ti</h2>
+            <p>Como decirte que me tienes tan enamorado, con solo el hecho de verte de lejos mi corazon palpita rapido, mi cabeza no piensa bien y solo me quedo viendote como vienes a mi. Si hubiera una palabra para describirte seria "Perfecta".</p>
+            <p>Eres la personas con mas cosas que he vivido y con las cuales con el tiempo me daba cuenta de algunas cosas, dandole detalle a todo de ti y recordando varias cosas, se que todavia me falta mucho para saber como eres, pero quiero saberlo quiero conocerte al 100% y estar contigo❤️.</p>
+        </div>
+
+        <div class="pagina">
+            <h2>1: Tu cabello</h2>
+            <p>Todavia recuerdo la primera vez que te vi, y ver tu cabello al ser corto, pero de lo que me dio curiosidad fue tus trezas, se me hizo algo tan unico y muy bonito, se que me dices que no te toque el cabello aveces pero esque me gusta, me gusta mucho mucho muuuuuuuuucho como tienes idea.</p>
+            <img src="https://media.tenor.com/AKJrm79Hm_MAAAAM/shocked.gif" alt="Imagen del Epílogo">
+        </div>
+
+        <div class="pagina">
+            <h2>2: Eres unica</h2>
+            <p>Se que te lo dije varias veces pero me gusta que seas unica, que no te quedes con ciertas cosas y cambies de gustos, y no son gustos los cuales todos tienes sino gustos unicos, realmente me gusta eso de ti, y no lo tomes mal si no como que al ser unica te me hicistes curiosa y mientras mas sabia cosas de ti mas me gustabas mucho.</p>
+        </div>
+
+        <div class="pagina">
+            <h2>3: Tu piel</h2>
+            <p>Me gusta tocar tu piel tu carita tu brazito porque es suave y tocar es como tocar mi piel de hace aaaaños, Me gusta mucho mucho de alguna manera tocar tu piel me tranquiliza y me hace sentirme bien.</p>
+        </div>
+
+        <div class="pagina">
+            <h2>4: Tu paciencia</h2>
+            <p>Se que me dices aveces que no tienes paciencia, pero yo te digo que tienes paciencia, talvez no asi como una paciencia muuy grande pero me has aguantado casa cosa que hacia o sentia y para mi eso es algo bonito de parte de alguien y mas que todo de ti, realemente gracias por algunas veces por soportarme tal como soy.</p>
+            <img src="https://preview.redd.it/byfgajreyenf1.jpeg?auto=webp&s=42a88b1e96f3473226e0ddf9509b02f815055295" alt="Imagen del Epílogo">
+        </div>
+
+        <div class="pagina">
+            <h2>5: Tu empatia</h2>
+            <p>Igualmente de la manera de pensar en mi, hubo veces donde talvez no te lo decia que talvez si hacias esto me iba a sentir mal pero al final no pasaba eso y me daba cuenta mientras pasaba el tiempo mi cerebrito comenzo a sentirse bien y si pasaba alguna vez algo solo tenia que recordarme que tengo a la mejor novia del mundo❤️.</p>
+            <img src="https://media.tenor.com/wWYDcbdOMWQAAAAM/cat-kiss-kiss-cat.gif" alt="Imagen del Epílogo">
+        </div>
+
+        <div class="pagina">
+            <h2>6: Tu humor</h2>
+            <p>Realmente me gusta tu humor de las cosas que te dan risa y tambien las cosas que cuentas y me da risa, me gusta mucho mucho como de algunas cosas que pienso o piensas tu al final nos reimos en momentos aburridos y de ahi seguir riendo hasta el fin o aunque sea estar sonriendo😊</p>
+            <img src="https://media.tenor.com/NUP2cnMLRkEAAAAM/dog-dance.gif" alt="Imagen del Epílogo">
+        </div>
+
+        <div class="pagina">
+            <h2>7: Tu olor</h2>
+            <p>Aunque aveces de broma lo digo que hueles a kk. No es cierto aunque no te bañes o sudes(pocas veces lo vi) sigues oliendo a flores, hueles a un aroma donde puedo respirar todo el dia, donde si despertara y oliera el aroma de ti estaria en un paraiso donde no quiero despertar y solo quiero seguir oliendote</p>
+            <img src="https://i.pinimg.com/originals/69/b4/4b/69b44bd9fa8be69e3d32d2d881b230e5.gif" alt="Imagen del Epílogo">
+        </div>
+
+        <div class="pagina">
+            <h2>8: Tu manera de hablar</h2>
+            <p>Me gusta como cuentas las cosas y hablas, de hecho no te lo dije pero siempre estoy atento a lo que dices nunca me despisto con las cosas, cuando hablas solo me quedo escuchando tu voz suave y que tranquiliza mi mente, eres mi sonido favorito💕.</p>
+            <img src="https://downloadwap.com/thumbs3/screensavers/d/new/animals/dog-10375.gif" alt="Imagen del Epílogo">
+        </div>
+
+        <div class="pagina">
+            <h2>9: Tu sinceridad </h2>
+            <p>Se que aveces me mientes o ocultas cosas, pero al final me lo dices sean malos o buenos, y aunque algunas cosas me hayan hecho sentir mal, buscastes la manera de decirmelo para no sentirme mal y realmente gracias porque encerio funcionaba, al principio estaba triste pero luego estaba tranquilo calmado😢, pero si no sabes como calmarme solo abrazame y voy a estar mas calmado en tus brazos.</p>
+            <img src="https://media.tenor.com/NO3kQh8G_w8AAAAM/dog-dogs.gif" alt="Imagen del Epílogo">
+        </div>
+
+        <div class="pagina">
+            <h2>10: Tus ojos</h2>
+            <p>Se que me dijistes que es muy comun decir ese gusto, pero realmente me quedo mirando a tus ojos cada vez que estas despistada o nos miramos, aunque no te guste porque piensas que te estoy criticando dentro mio, creeme que lo que hago es dentro mio apreciar esa parte porque realmente me gusta tienes unos ojos hermosos donde me gustaria verlo todo los dias.</p>
+            <img src="https://media.tenor.com/RBdEGHaz684AAAAM/gato-do-momento.gif" alt="Imagen del Epílogo">
+        </div>
+
+        <div class="pagina">
+            <h2>11: Tu manera de escuchar</h2>
+            <p>Hay veces donde yo te cuento cosas y bueno se que me trabo a una condicion que bueno ya un dia vere, pero de igual forma me escuchas realmente para mi es algo bonito porque siempre me critican esa parte por eso ya no cuenta mucho las cosas pero tu me escuchas y para mi es bonito saber que alguien me escuche sin criticarme.</p>
+            <img src="https://media.tenor.com/r5cJeEM3XmAAAAAj/cat.gif" alt="Imagen del Epílogo">
+        </div>
+
+        <div class="pagina">
+            <h2>12: Tus pestañas</h2>
+            <p>Ya te dije que tus pestañas es algo que no necesita mejorar? Osea tus pestañas son muuy bonitas es como si usaras rimen, por eso cuando una vez vi tus pestañas me puse a verlo seguido y eres alguien que no necesita que algun arreglo en el rostro porque ya lo tienes amor, eres perfecta y no necesitas arreglos.</p>
+        </div>
+
+        <div class="pagina">
+            <h2>13: Tus labios</h2>
+            <p>Me gusta mirarte ya te lo dije muchas veces pero tus labios me gustan, cada vez que miro simplemente digo como pudistes ser tan hermosa en cada aspecto, no hay una parte que no me guste de ti, mas que todo, todo me gusta de ti desde arriba hasta abajo, desde las cosas que dices que no te gustan a ti, a mi me gustan nose porque aveces dudas, eres hermosa amooor, te amo y te lo hare saber siempre que eres hermosa tal como eres.</p>
+            <img src="https://i.pinimg.com/originals/e3/0c/83/e30c83f2882937f0f354a379ec91b46d.gif" alt="Imagen del Epílogo">
+        </div>
+
+        <div class="pagina">
+            <h2>14: Tu lunar</h2>
+            <p>Recuerdo como lo vi. Tu cabello estaba siempre tapando esa parte y no lo vi hasta que un dia hubo viento y lo vi, vi tu lunar y me quede mirando por minutos, y es mi obseción, osea amor encerio no sabes lo boniito que es ese lunar, nunca lo vi y verlo en ti realmente fue un aceleron en mi corazon en decir "Realmente tiene un rostro divino y con eso puedo confirmarlo", si alguna vez me dijeran que quieres copiar de una persona seria tu luna <3.</p>
+        </div>
+
+        <div class="pagina">
+            <h2>15: Tu respiración</h2>
+            <p>En cada llamada que hacemos y te quedas dormida me gusta escucharte respirar son de mis sonidos favoritos, pero sabes que me gusta un poquito mas? Tu doble respiración, no sabes como me puse la primera vez jasjas, pense varias cosas pero me dijistes que era normal en ti, pero ahora no lo escucho muy seguido antes si, pero estoy llegando a una conclucion con esa doble respiración, pero quiero seguir escuchandolo para saber si es lo que pienso o solo estoy alucinando ajsaj, me encanta me encanta mucho.</p>
+            <img src="https://i.pinimg.com/originals/23/36/d5/2336d555c8b9c8a878211ce9755b4ad2.gif" alt="Imagen del Epílogo">
+        </div>
+
+        <div class="pagina">
+            <h2>16: Tu manera de agarrarme</h2>
+            <p>Recuerdo cuando me agarrastes, lo recuerdo bien muy bien. Estabas dando tu 1er examen de cepreunsa y fui a verte para apoyarte ya que se como es y queria distraerte, y en eso llego y voy contigo y mientras ibamos caminando me agarrastes de mi antebraso y me puse rojo, cuando entrastes a dar tu examen, al primero que hable fue aubert, le dije "Oye oye elena me agarro del brazo, y me puse nervioso muy nervioso aaaa quiero llorar porque se sintio bonito" y de ahi siempre me agarrastes el brazo y lo digo asi, me gusta mucho mucho, cuando me agarras del brazo no quiero que me sueltes por nada, se me hizo unico y vas a ser la unica y ultima persona que me agarre ahi</p>
+            <img src="https://i.pinimg.com/originals/30/29/51/3029517e824f67d07d86af9bf0b0d795.gif" alt="Imagen del Epílogo">
+        </div>
+
+        <div class="pagina">
+            <h2>17: Tu risa</h2>
+            <p>Una de las cosas que mas me gustan esa hacerte reir, haga lo que haga desde lo mas gracioso hasta lo mas tonto, pero todo sea por escuchar tu risa que me hace sentir bien y tranquiliza mis oidos, realmente no se como aveces te hago reir pero continuare haciendo reir para que tus dias no estes tan aburridos.</p>
+            <img src="https://gifdb.com/images/high/weird-smile-el-gato-meme-damrzaot0igakbed.gif" alt="Imagen del Epílogo">
+        </div>
+
+        <div class="pagina">
+            <h2>18: Tu cariño</h2>
+            <p>Me dijistes que no eres muy cariñosa, pero hay veces que lo eres ya sea por algo que paso entre muchas cosas, pero tu manera de querer es muy bonita y me pongo no sabes como, es como encogerme de lo bonito que es, encogerme porque paso algo tan bonito que simplemente sonrio todo el tiempo y mi cuerpo le da como una sensacion super bonita, es la sensación mas bonita de mi❤️.</p>
+            <img src="https://pbs.twimg.com/tweet_video_thumb/Fh1uyg5XgAcnWgs.jpg" alt="Imagen del Epílogo">
+        </div>
+
+        <div class="pagina">
+            <h2>19: Tu alegria</h2>
+            <p>Verte feliz es de las cosas que mas me gustan a mi, osea cuando te veo feliz no sabes como sonrio dentro mio. Es raro verte sin sonreir y cuando pasa eso yo hago de todo para volver a verte sonreir .</p>
+            <img src="https://i.pinimg.com/originals/88/14/9b/88149b0400750578f4d07d9bc3fb0fee.gif" alt="Imagen del Epílogo">
+        </div>
+
+        <div class="pagina">
+            <h2>20: Tus besos</h2>
+            <p>Una vez me dijistes de que porque me gustaba besarte. Porque sentirte cerca mio, sentir tu respiración y solo sentir nuestros labios se me hizo algo wow, me gusta mucho y hay veces donde quiero quierooooo un beso largo pero te entiendo que estemos en publico pero cuando no hay gente me gusta dartelo sin que te des cuenta</p>
+            <img src="https://media.tenor.com/lnI645QIjMAAAAAj/gatitos-enamorados-besos-de-amor.gif" alt="Imagen del Epílogo">
+	    <p>Este stiker me recuerda a una vez en el parque asi estabamos y fue de mis momentos muy bonitos bonitos</p>
+        </div>
+
+        <div class="pagina">
+            <h2>21: Tus aventuras</h2>
+            <p>Nunca en mi vida habia salido a caminar con una persona a solas, pero cuando una vez no fuimos al parque y fuimos a caminar por ahi fue de mis obseciones caminar sin saber donde pero mas que todo caminar contigo. Mientras caminabamos contabamos cosas o nos haciamos bromas, realmente son de mis momentos favoritos ya que somos tu y yo sin nadie mas, sin alguna distracción solo nuestras voces y el ruido del viento y pajaros</p>
+            <img src="https://media.tenor.com/LavTD904328AAAAM/gatito-cat.gif" alt="Imagen del Epílogo">
+        </div>
+
+        <div class="pagina">
+            <h2>22: Tu confianza</h2>
+            <p>Aunque hubo pocas veces donde hacia cosas sin ti y tu no me decias como que no haga esto y esto, porque creo que sabes que nunca van a pasar porque sabes como soy y que no soy ese tipo de personas, pero si algo te molesta que haga solo dimelo. De hecho me gusta que me controles, te hago recordar que soy solo tuyo asi que si sientes algo dentro de ti solo dimelo y te hare caso</p>
+            <img src="https://media.tenor.com/mPae4Qs0s-UAAAAM/cat-salut.gif" alt="Imagen del Epílogo">
+        </div>
+
+        <div class="pagina">
+            <h2>23: Tus intereses</h2>
+            <p>Como dije anteriormente eres unica, y eres diferente a las personas y eso me gusta, de las cosas que me gustaron mas de ti fue tu manera de vestir y tu tipo de musica, mientras mas sabia mas me metia en ese mundo, al punto de que tu estilo de musica para mi me abrio puertas de artistas que ahora son mis favoritos, uno de ellos es john lennon. Me hicistes escuchar musica nueva y artistas nuevos a los cuales ahora los tengo en mi corazon y en mi playlist</p>
+        </div>
+
+        <div class="pagina">
+            <h2>24: Tu mirada</h2>
+            <p>De la forma la cual me ves tambien es de mis favoritas cuando tu me vez me pongo nervoso nose como reaccionar, solo se que me gusta y que no te dire nada para que me sigas mirando mas, te amo mucho y me gusta como me miras sin criticarme tambien, tengo miedo con eso de criticar pero se que contigo no tengo que tener ese miedo</p>
+            <img src="https://pa1.aminoapps.com/7968/f4e26e1f986d22f272146750ebbfde468e41c6b0r1-192-192_hq.gif" alt="Imagen del Epílogo">
+        </div>
+
+        <div class="pagina">
+            <h2>25: Tus manos</h2>
+            <p>Me gusta mucho tus manos, me gusta como aveces me acaricias o como me tomas de la mano porque no te quieres perder o cuando estas adelante de mi y me das la señal de agarrar tu mano para que no me pierda, estan bonito :3 me siento afortunado</p>
+        </div>
+
+        <div class="pagina">
+            <h2>26: Tus esfuerzos </h2>
+            <p>Hay varias veces donde te veo esforzarte para que algunas cosas no salgan mal y al final gracias a tus esfuerzos siempre salen bien, talvez no perfecto como uno quisieria pero salen bien y siempre confio en ti, en que cada cosa que hagas van a salir bien. Nunca dudes de ti, eres una persona maravillosa y con muchas cosas que demuestran que eres responsable</p>
+        </div>
+
+        <div class="pagina">
+            <h2>27: Tu forma de llevar los problemas </h2>
+            <p>Hubo varias veces donde te veia triste, enojada, o llorando pero luego te veia feliz o calmada, realmente eres una persona valiente y eso dice mucho de ti, sea el obstaculo que sea tu al final vas a estar bien. Por eso digo que eres una persona extraordinaria porque estuve en esos momentos a los cuales algunos eran fuertes y aun asi tu seguias adelante, te admiro por ser tan valiente a los problemas</p>
+        </div>
+
+        <div class="pagina">
+            <h2>28: Tu abrazos </h2>
+            <p>Se que no te gustan los abrazos, pero al final los abrazos seran los que siempre te haran sentir bien ya sea estes triste o feliz. Recuerdo que antes te abrazaba mucho sin que te des cuenta y ahora aun sigo abrazandote, algunas veces te das cuenta y otras no pero de las 2 formas quiero que sepas que cuando te abrazo es porque quiero transmitirte mi amor, y cuando tu me abrazas me siento contento y ganas de no soltarte nunca</p>
+            <img src="https://i.pinimg.com/originals/c1/06/bf/c106bf4eb19f7bb86969b8d8a9178ffd.gif" alt="Imagen del Epílogo">
+        </div>
+
+        <div class="pagina">
+            <h2>29: Tu curiosidad </h2>
+            <p>Me gusta que cuando veas algo que te parece interesante siempre tengas la curiosidad de preguntar precio, caracterisitcas, y entre varias cosas. Me gusta acompañarte tambien pero me gusta como te entra la curiosidad de algun tema y preguntes a profundo y sepas el contexto. Me gusta que seas  curiosa :3</p>
+        </div>
+
+        <div class="pagina">
+            <h2>30: Tu cuerpo</h2>
+            <p>Se que aveces te criticas, o te sientes mal pero creeme, eres una persona hermosa y no lo digo por compromiso ni como algo forsozo, sino porque lo eres. Te lo digo como compañero, amigo, mejor amigo y enamorado, eres hermosa y eres flaquita aunque no lo creas. Las personas creemos varias cosas malas de nosotros pero otras personas nos diran que no es asi y yo lo digo contigo y varias personas tambien.</p>
+	    <p>Eres perfecta mi niña nunca dudes de ti, siempre ten en tu mente que eres hermosa, maravillosa, encantadora, linda, preciosa, guapa, preciosa, atractiva, deslumbrante, encantadora, bella, fenomenal, maravillosa, princesa, bombom, guapetona, y de lo mas guapa de este mundo.
+            <img src="https://i.pinimg.com/originals/19/94/b8/1994b83eefd2be31eca7083e79d9aa85.gif" alt="Imagen del Epílogo">
+        </div>
+
+        <div class="pagina">
+            <h2>Final </h2>
+            <p>Esto fue como una pequeña carta en forma virtual, se que es algo pequeño pero quiero que sepas que te amo y que no se me olvido este dia 25/10/2025.</p>
+	    <p>Siempre estas dentro de mi y ojala supieras la intensidad con la cual te amo, con lo cual no dudes nada y que me guardes en tu corazon para siempre.</p>
+            <img src="Amor.jpg" alt="Imagen del Epílogo">
+            <p>Psdt: La cancion se llama Smithereens es de twenty one pilots, y es igual al Album de Smithereens que de Joji, se me hizo curioso porque siempre que buscaba esa cancion aparecia su album jajaja, igual amo ambos <3 .</p>
+
+        </div>
+
+
+
+    </div>
+
+    <div class="navegacion">
+        <button id="btnRetroceder">Retroceder</button>
+        <span id="contadorPagina"></span>
+        <button id="btnAvanzar">Avanzar</button>
+    </div>
+
+    <div class="ir-a-pagina">
+        <input type="number" id="inputPagina" placeholder="Página...">
+        <button id="btnIr">Ir</button>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const paginas = document.querySelectorAll('.pagina');
+            const totalPaginas = paginas.length;
+            const btnRetroceder = document.getElementById('btnRetroceder');
+            const btnAvanzar = document.getElementById('btnAvanzar');
+            
+            // --- NUEVOS ELEMENTOS ---
+            const contadorPagina = document.getElementById('contadorPagina');
+            const inputPagina = document.getElementById('inputPagina');
+            const btnIr = document.getElementById('btnIr');
+            // ------------------------
+
+            let paginaActual = 0;
+
+            // --- CONFIGURAR EL INPUT ---
+            inputPagina.min = "1";
+            inputPagina.max = totalPaginas;
+            // -------------------------
+
+            function mostrarPagina(indice) {
+                paginas.forEach(p => {
+                    p.classList.remove('activa');
+                });
+
+                paginas[indice].classList.add('activa');
+
+                btnRetroceder.disabled = (indice === 0);
+                btnAvanzar.disabled = (indice === totalPaginas - 1);
+
+                // --- ACTUALIZAR CONTADOR DE PÁGINA ---
+                // Se suma 1 a 'indice' porque los arrays empiezan en 0, pero contamos páginas desde 1
+                contadorPagina.textContent = `Página ${indice + 1} / ${totalPaginas}`;
+                // ---------------------------------
+            }
+
+            btnAvanzar.addEventListener('click', function() {
+                if (paginaActual < totalPaginas - 1) {
+                    paginaActual++;
+                    mostrarPagina(paginaActual);
+                }
+            });
+
+            btnRetroceder.addEventListener('click', function() {
+                if (paginaActual > 0) {
+                    paginaActual--;
+                    mostrarPagina(paginaActual);
+                }
+            });
+            
+            // --- NUEVA FUNCIÓN PARA EL BOTÓN "IR" ---
+            function saltarAPagina() {
+                // Obtener el valor y convertirlo a número
+                let paginaDestino = parseInt(inputPagina.value);
+
+                // Validar que sea un número y esté en el rango correcto
+                if (!isNaN(paginaDestino) && paginaDestino >= 1 && paginaDestino <= totalPaginas) {
+                    // Convertir la página (ej. 1) al índice del array (ej. 0)
+                    paginaActual = paginaDestino - 1;
+                    mostrarPagina(paginaActual);
+                } else {
+                    // Si el número es inválido
+                    alert(`Por favor, ingresa un número entre 1 y ${totalPaginas}`);
+                }
+
+                // Limpiar el input después de usarlo
+                inputPagina.value = "";
+            }
+
+            btnIr.addEventListener('click', saltarAPagina);
+
+            // Opcional: Permitir presionar "Enter" en el input
+            inputPagina.addEventListener('keypress', function(event) {
+                if (event.key === 'Enter') {
+                    saltarAPagina();
+                }
+            });
+            // --- FIN DE NUEVAS FUNCIONES ---
+
+            mostrarPagina(0); // Mostrar la primera página al cargar
+        });
+    </script>
+
+</body>
+</html>
